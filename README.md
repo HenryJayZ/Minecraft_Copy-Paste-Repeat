@@ -7,7 +7,7 @@ This repository holds two independent editions because Java `.jar` mods and Hori
 | Edition | Target / toolchain | Branch | Built artifact |
 | --- | --- | --- | --- |
 | **Fabric (Java Edition)** | Minecraft 1.21.11, Fabric Loader 0.20.1, Fabric API 0.141.7+1.21.11, Yarn 1.21.11+build.6, Loom 1.15.5, Gradle 9.2.0, Java 21 | [`fabric`](../../tree/fabric) | `build/libs/copy_paste_repeat-1.0.0.jar` — 72,639 bytes, SHA-256 `2317017f917570804bcb4827b8ad38b431dc69bbf73ce60de4a3e9fc2f3f8d6a` |
-| **Horizon (Rust)** | Horizon 26.3, pinned SDK `c666da0ce8ba97d5542e9d321d40f9df10455e29` (Nightly 2026-12-20), sandboxed WebAssembly `.hmod` | [`horizon`](../../tree/horizon) | `dist/copy_paste_repeat.hmod` — 3,875,627 bytes, SHA-256 `74e0c775e26fac08c679196fc84987dfd63cbc070fd6d682122d75698e33b91f` |
+| **Horizon (Rust)** | Horizon 26.3, pinned SDK `c666da0ce8ba97d5542e9d321d40f9df10455e29` (Nightly 2026-12-20), sandboxed WebAssembly `.hmod` | [`horizon`](../../tree/horizon) | `dist/copy_paste_repeat.hmod` — 3,875,804 bytes, SHA-256 `310f3b9757d7145951e4aa280bba94b92d10c7c95237cc778c46c4c452a836c5` |
 
 The two edition branches are the authoritative sources (each holds its complete project at its branch root, built and verified by a separate agent). `main` is only this index page.
 
