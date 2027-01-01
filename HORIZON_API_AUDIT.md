@@ -164,4 +164,9 @@ cargo horizon-mod build --wasm
 cargo horizon-mod check target/horizon-mod/copy_paste_repeat.hmod
 ```
 
-Exact output lines, artifact path, byte size and SHA-256 are recorded in the final report in this repository's `horizon` branch and in the session report.
+Verified locally against SDK `c666da0` on 2027-01-01:
+- `cargo test`: **19 passed, 0 failed**.
+- `cargo clippy --all-targets -- -D warnings`: **exit 0**, no warnings.
+- `cargo horizon-mod build --wasm`: built `target/horizon-mod/copy_paste_repeat.hmod` (mod.wasm 16,986,983 bytes; Rust 1.99.1).
+- `cargo horizon-mod check target/horizon-mod/copy_paste_repeat.hmod`: **exit 0**, `copy_paste_repeat 1.0.0 (mod, API 0.2, both)`, **3,875,627 bytes**, SHA-256 `74e0c775e26fac08c679196fc84987dfd63cbc070fd6d682122d75698e33b91f`, no warnings; sandboxed WASM, unsigned.
+- Artifact copy backed up on branch `horizon` at `dist/copy_paste_repeat.hmod` (same size/SHA-256).
