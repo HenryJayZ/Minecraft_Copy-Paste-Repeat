@@ -1,0 +1,27 @@
+# Gradle / Loom / build outputs
+.gradle/
+build/
+out/
+run/
+repo/
+.horizon/
+*.log
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Secrets / local credentials
+.env
+*.pem
+*.key
+*.p12
+*.jks
+.git-credentials
+
+# Local scratch
+*.tmp
+*.bak
