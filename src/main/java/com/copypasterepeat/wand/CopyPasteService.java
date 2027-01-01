@@ -953,7 +953,16 @@ public final class CopyPasteService {
             return false;
         }
 
-        ChunkPos chunkPos = new ChunkPos(BlockPos.ofFloored(spawnPos.x, spawnPos.y, spawnPos.z));
+        BlockPos spawnBlockPos = BlockPos.ofFloored(spawnPos.x, spawnPos.y, spawnPos.z);
+        if (!world.isPosLoaded(spawnBlockPos)) {
+            error(player, "chunk_unloaded");
+            return false;
+        }
+        if (!world.canEntityModifyAt(player, spawnBlockPos)) {
+            error(player, "protected");
+            return false;
+        }
+        ChunkPos chunkPos = new ChunkPos(spawnBlockPos);
         int existing = countEntitiesInChunk(world, chunkPos);
         if (existing + totalEntities > cfg.maxEntitiesPerChunk) {
             error(player, "entity_limit", cfg.maxEntitiesPerChunk);

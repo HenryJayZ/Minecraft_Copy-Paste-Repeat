@@ -58,6 +58,8 @@ public final class EntitySanitizer {
         entity.remove(Leashable.LEASH_NBT_KEY);
         entity.remove("home_pos");
         entity.remove("home_radius");
+        entity.remove("hive_pos");
+        entity.remove("flower_pos");
         entity.remove("sleeping_pos");
         entity.remove("last_hurt_by_player");
         entity.remove("last_hurt_by_player_memory_time");

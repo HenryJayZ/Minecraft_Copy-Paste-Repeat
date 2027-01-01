@@ -124,12 +124,13 @@ def main() -> None:
             img = Image.open(io.BytesIO(data))
             if img.size != (16, 16) or img.mode != "RGBA":
                 fail(f"{name}.png must be 16x16 RGBA, got {img.size} {img.mode}")
-            alpha = img.getchannel("A").getdata()
+            alpha = list(img.getchannel("A").tobytes())
             transparent = sum(1 for a in alpha if a == 0)
             opaque = sum(1 for a in alpha if a == 255)
             if transparent == 0 or opaque < 80:
                 fail(f"{name}.png alpha invalid (transparent={transparent}, opaque={opaque})")
-            outline = sum(1 for px in img.getdata() if px == (21, 24, 34, 255))
+            raw_px = img.tobytes()
+            outline = sum(1 for i in range(0, len(raw_px), 4) if tuple(raw_px[i:i + 4]) == (21, 24, 34, 255))
             if outline < 20:
                 fail(f"{name}.png missing crisp dark outline pixels")
             sha = hashlib.sha256(data).hexdigest()
