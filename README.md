@@ -4,10 +4,12 @@ Copy full block states, block-entity state (furnaces, containers, spawners, …)
 
 This repository holds two independent editions because Java `.jar` mods and Horizon `.hmod` mods use different toolchains:
 
-| Edition | Target | Toolchain | Branch |
+| Edition | Target / toolchain | Branch | Built artifact |
 | --- | --- | --- | --- |
-| **Fabric (Java Edition)** | Minecraft 1.21.11, Fabric Loader 0.20.1, Fabric API 0.141.7+1.21.11, Yarn 1.21.11+build.6, Loom 1.15.5, Gradle 9.2.0, Java 21 | Gradle + Fabric Loom | [`fabric`](../../tree/fabric) |
-| **Horizon (Rust)** | Horizon 26.3, pinned SDK `c666da0ce8ba97d5542e9d321d40f9df10455e29` (Nightly 2026-12-20), sandboxed WebAssembly `.hmod` | `cargo-horizon-mod` + `horizon-mod-api` | [`horizon`](../../tree/horizon) |
+| **Fabric (Java Edition)** | Minecraft 1.21.11, Fabric Loader 0.20.1, Fabric API 0.141.7+1.21.11, Yarn 1.21.11+build.6, Loom 1.15.5, Gradle 9.2.0, Java 21 | [`fabric`](../../tree/fabric) | `build/libs/copy_paste_repeat-1.0.0.jar` — 72,639 bytes, SHA-256 `2317017f917570804bcb4827b8ad38b431dc69bbf73ce60de4a3e9fc2f3f8d6a` |
+| **Horizon (Rust)** | Horizon 26.3, pinned SDK `c666da0ce8ba97d5542e9d321d40f9df10455e29` (Nightly 2026-12-20), sandboxed WebAssembly `.hmod` | [`horizon`](../../tree/horizon) | `dist/copy_paste_repeat.hmod` — 3,875,627 bytes, SHA-256 `74e0c775e26fac08c679196fc84987dfd63cbc070fd6d682122d75698e33b91f` |
+
+The two edition branches are the authoritative sources (each holds its complete project at its branch root, built and verified by a separate agent). `main` is only this index page.
 
 ## Controls (shared design)
 
@@ -24,6 +26,7 @@ This repository holds two independent editions because Java `.jar` mods and Hori
 
 `allowBedrock=true`, `allowSpawners=true`, `allowEntities=true`, `allowBosses=false`, `allowContainers=true`, `preserveFacing=true`, `maxPayloadBytes=200000`, `cooldownTicks=3`, `maxEntitiesPerChunk=64`, `consumeItemsInSurvival=false`.
 
-## Branch layout
+## Which branch should I use?
 
-Each edition branch contains its complete project at the branch root, including `API_CONTRACT.md` (Fabric) or `HORIZON_API_AUDIT.md` + `README.md` (Horizon). The `fabric` and `horizon` branches are built by separate agents and merged into `main` once both are verified.
+- **Minecraft 1.21.11 with Fabric Loader** → build `fabric` and drop `copy_paste_repeat-1.0.0.jar` into your `mods/` folder.
+- **Horizon 26.3** → copy `horizon`'s `dist/copy_paste_repeat.hmod` into the instance's `horizon-mods/` folder and add `mod.copy_paste_repeat:true` to `horizon-mods.txt` beside `options.txt`. Fabric `.jar` mods do not run in Horizon.
