@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "copy_paste_repeat:item/wand_copy"
+  }
+}

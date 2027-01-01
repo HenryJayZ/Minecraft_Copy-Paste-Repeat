@@ -1,0 +1,14 @@
+id = "copy_paste_repeat"
+name = "Copy&Paste&Repeat"
+version = "1.0.0"
+description = "Copy full block states, furnace/container contents and entities, then paste them as many times as you like. Built for Horizon 26.3 (Rust mod API, sandboxed WebAssembly)."
+authors = ["Henny"]
+license = "MIT"
+api = "0.2"
+side = "both"
+# registries: declares the copy_paste_wand item and attaches its ItemPart.
+capabilities = ["registries"]
+
+[wasm]
+sha512 = "547477823200514e702f6c2f0399bf014e050e5093c92078cf81a26239a868e90a9db837149a9fc2ba78fadf8088579bd9cb9ca9b8c1e9d16c03b7639765ef1c"
+toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"

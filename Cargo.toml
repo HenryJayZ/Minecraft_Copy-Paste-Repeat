@@ -1,0 +1,14 @@
+[package]
+name = "copy_paste_repeat_horizon"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+description = "Copy&Paste&Repeat for Horizon 26.3: copy full block/block-entity/entity states onto a clipboard wand and paste them repeatedly."
+
+[dependencies]
+# The pinned SDK's API crate, fetched into .horizon/sdk/ by any `cargo horizon-mod` command.
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+
+# The SDK build this mod is made for: Minecraft 26.3, Nightly 2026-12-20 (c666da0).
+[package.metadata.horizon]
+sdk = "c666da0ce8ba97d5542e9d321d40f9df10455e29"
