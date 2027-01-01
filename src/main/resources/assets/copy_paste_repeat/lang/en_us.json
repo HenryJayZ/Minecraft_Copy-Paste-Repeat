@@ -70,6 +70,7 @@
   "command.copy_paste_repeat.config.invalid": "Invalid value for %s: %s",
   "command.copy_paste_repeat.config.usage": "Usage: /cpr config <key> <value>",
   "command.copy_paste_repeat.players_only": "This command must be run by a player",
+  "command.copy_paste_repeat.no_wand": "You are not carrying a Copy & Paste Wand",
   "command.copy_paste_repeat.mode.set": "Wand mode set to %s",
   "command.copy_paste_repeat.mode.missing_block": "No block payload stored; copy a block first",
   "command.copy_paste_repeat.mode.missing_entity": "No entity payload stored; copy an entity first",
