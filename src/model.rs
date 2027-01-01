@@ -783,7 +783,7 @@ pub fn fresh_uuid_ints(extra_seed: u64) -> [i32; 4] {
     ]
 }
 
-const STALE_ENTITY_KEYS: [&str; 15] = [
+const STALE_ENTITY_KEYS: [&str; 16] = [
     "UUID",
     "leash",
     "Leash",
@@ -798,6 +798,7 @@ const STALE_ENTITY_KEYS: [&str; 15] = [
     "TileX",
     "TileY",
     "TileZ",
+    "block_pos", // hanging entities: recomputed from the new Pos instead of staying on the old block
     "Passengers", // handled recursively, never simply removed
 ];
 
@@ -1232,6 +1233,7 @@ mod tests {
             Tag::compound([("memories", Tag::Compound(Compound::new()))]),
         );
         cset(&mut root, "home_pos", Tag::IntArray(vec![1, 2, 3]));
+        cset(&mut root, "block_pos", Tag::IntArray(vec![9, 9, 9]));
         cset(&mut root, "leash", Tag::compound([("UUID", Tag::IntArray(vec![7, 7, 7, 7]))]));
         cset(&mut root, "Passengers", Tag::List(vec![Tag::Compound(passenger)]));
 
@@ -1239,6 +1241,7 @@ mod tests {
         assert!(cget(&clean, "UUID").is_none());
         assert!(cget(&clean, "Brain").is_none());
         assert!(cget(&clean, "home_pos").is_none());
+        assert!(cget(&clean, "block_pos").is_none());
         assert!(cget(&clean, "leash").is_none());
         let Some(Tag::List(riders)) = cget(&clean, "Passengers") else { panic!() };
         let Tag::Compound(rider) = &riders[0] else { panic!() };

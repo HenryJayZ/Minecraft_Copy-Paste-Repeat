@@ -3,11 +3,11 @@
 - **Pinned build:** Horizon `c666da0ce8ba97d5542e9d321d40f9df10455e29` (Minecraft 26.3, Nightly 2026-12-20)
 - **Mode:** sandboxed WebAssembly `.hmod` (`kind = "mod"`, `side = "both"`)
 - **Pinned WASM toolchain:** Rust `1.99.1 (58cf8f9c3 2026-10-13)`
-- **Bundle SHA-512 (from `horizon-mod.toml [wasm]`):** `ac6ed8bf28d2c65500ca2a44178e7b031f8b3e5decba90aadbf1e9d181c5a488739c7c8966591b74475532b9a712b4ed6ca17699d2ee22b725fb3a91f301f8e1`
+- **Bundle SHA-512 (from `horizon-mod.toml [wasm]`):** `7474920be16ae6a3f0802022f1ea29a64d90fa4cff917535301223c433d4b9290159927269d11555474a774e0a8123b1dd2dbf40f12b8b5d97d8511b1587f583`
 - **Final artifact:** `dist/copy_paste_repeat.hmod` (also produced at `target/horizon-mod/copy_paste_repeat.hmod`)
-- **Final artifact size:** `3,875,627` bytes
-- **Final artifact SHA-256:** `74e0c775e26fac08c679196fc84987dfd63cbc070fd6d682122d75698e33b91f`
-- **Contents:** 21 files — `horizon-mod.toml` (with `[wasm]`), `mod.wasm` (16,986,983 bytes), `Cargo.toml`, `Cargo.lock`, `LICENSE`, `README.md`, `icon.png`, `uses.json`, `src/{lib,model,config}.rs`, 3 item models + 3 16×16 RGBA PNGs + item definition + lang, 1 item declaration JSON, 1 shaped recipe JSON.
+- **Final artifact size:** `3,875,804` bytes
+- **Final artifact SHA-256:** `310f3b9757d7145951e4aa280bba94b92d10c7c95237cc778c46c4c452a836c5`
+- **Contents:** 21 files — `horizon-mod.toml` (with `[wasm]`), `mod.wasm` (16,987,112 bytes), `Cargo.toml`, `Cargo.lock`, `LICENSE`, `README.md`, `icon.png`, `uses.json`, `src/{lib,model,config}.rs`, 3 item models + 3 16×16 RGBA PNGs + item definition + lang, 1 item declaration JSON, 1 shaped recipe JSON.
 
 ## Verification output
 
@@ -17,18 +17,18 @@ running 19 tests
 test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
 $ cargo clippy --all-targets -- -D warnings
-Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.82s
+Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.55s
 (clippy exit 0, zero warnings)
 
 $ cargo horizon-mod build --wasm
 SDK c666da0 (build c666da0ce8ba97d5542e9d321d40f9df10455e29) in ./.horizon/sdk
 Compiling copy_paste_repeat_horizon v1.0.0 (...)
-Finished `horizon-wasm` profile [optimized] target(s) in 2.40s
+Finished `horizon-wasm` profile [optimized] target(s) in 4.26s
 Built ./target/horizon-mod/copy_paste_repeat.hmod
 
 $ cargo horizon-mod check target/horizon-mod/copy_paste_repeat.hmod
 copy_paste_repeat 1.0.0 (mod, API 0.2, both)
-  3875627 bytes, SHA-256 74e0c775e26fac08c679196fc84987dfd63cbc070fd6d682122d75698e33b91f, unsigned
+  3875804 bytes, SHA-256 310f3b9757d7145951e4aa280bba94b92d10c7c95237cc778c46c4c452a836c5, unsigned
   may add blocks, items, mob effects and entity types to your worlds
   WebAssembly code: runs sandboxed in the game, with time and memory limits; the registry check doesn't run it
 (check exit 0, no warnings; MIT LICENSE is included in the bundle)

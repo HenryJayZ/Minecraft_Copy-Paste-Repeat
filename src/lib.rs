@@ -725,8 +725,12 @@ impl CopyPasteRepeat {
         }
 
         // Fresh UUIDs for root and every passenger on EVERY paste. The stored payload remains
-        // untouched, so repeated pastes produce independent clones.
-        let world_seed = level.random(host).map(|random| random.state()).unwrap_or(0);
+        // untouched, so repeated pastes produce independent clones. Mixing world state, the
+        // player UUID and an atomic counter keeps values distinct across sessions and players.
+        let world_seed = level.random(host).map(|random| random.state()).unwrap_or(0)
+            ^ (level.game_time(host).unwrap_or(0) as u64).rotate_left(17)
+            ^ (player.uuid() as u64).rotate_left(31)
+            ^ ((player.uuid() >> 64) as u64).rotate_left(47);
         let mut uuid_gen = || fresh_uuid_ints(world_seed);
         let spawn_nbt = prepare_entity_for_spawn(&entity.nbt, &entity.kind, &mut uuid_gen);
         let dimension = host.dimension();
